@@ -402,7 +402,9 @@
 ;; Dired extra commands
 (use-package dired
   :config
-  (setq dired-listing-switches "-al"))
+  (setq insert-directory-program "/opt/homebrew/bin/gls"
+        dired-use-ls-dired t
+        dired-listing-switches "-al"))
 
 (use-package dired-x
   :config
