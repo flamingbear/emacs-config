@@ -11,7 +11,12 @@
   (add-hook 'python-base-mode-hook #'smartparens-mode))
 
 ;; We're gonna need us a Python mode
-(use-package python)
+(use-package python
+  ;; One REPL per project ("*Python[project-name]*") instead of a single
+  ;; global "*Python*".  Otherwise `run-python' just reattaches to whatever
+  ;; REPL is already alive -- started from another project's venv -- and
+  ;; never launches this buffer's `python-shell-interpreter'.
+  :custom (python-shell-dedicated 'project))
 
 
 ;;; ---------------------------------------------------------------------------
@@ -124,7 +129,14 @@ are left alone."
   (when-let ((venv (or (mhs-python--dot-venv) (mhs-python--conda-env))))
     (unless (and (bound-and-true-p pyvenv-virtual-env)
                  (file-equal-p venv pyvenv-virtual-env))
-      (pyvenv-activate venv))))
+      (pyvenv-activate venv))
+    ;; python.el picks `python-shell-interpreter' once, at load time, as a
+    ;; bare "python3" -- and with pyenv gone, any lookup that misses the venv
+    ;; lands on macOS's /usr/bin/python3 stub (the CommandLineTools 3.9).
+    ;; Pin this buffer's REPL to the venv's own interpreter instead.
+    (setq-local python-shell-virtualenv-root venv)
+    (setq-local python-shell-interpreter
+                (expand-file-name "bin/python" venv))))
 
 ;; Depth -90 so this runs before the lsp-deferred hook below and any LSP
 ;; process inherits the right `exec-path'.
@@ -159,9 +171,14 @@ Run again after installing either tool; no Emacs restart needed."
   "Report how the Python LSP tooling resolves in the current buffer."
   (interactive)
   (message
-   "venv: %s\npython: %s\nruff: %s\nbasedpyright-langserver: %s"
+   "venv: %s\npython: %s\nrun-python: %s\nPATH python: %s\nruff: %s\nbasedpyright-langserver: %s"
    (or (bound-and-true-p pyvenv-virtual-env) "none active")
    (or (executable-find "python") "not found")
+   (or (executable-find python-shell-interpreter) python-shell-interpreter)
+   ;; What a subprocess (git hooks, compile) gets from PATH, not `exec-path'.
+   (or (locate-file "python" (parse-colon-path (getenv "PATH")) nil
+                    #'file-executable-p)
+       "not found")
    (or (mhs-python-tool-path "ruff")
        "not found -- `uv tool install ruff'")
    (or (mhs-python-tool-path "basedpyright-langserver")
