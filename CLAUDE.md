@@ -2,6 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+
 ## What this repo is
 
 Personal Emacs configuration. No build step, no tests, no package manager. Editing a `.el` file and reloading it in Emacs is the only workflow that matters.
@@ -54,3 +55,19 @@ The `site-lisp/` tree has two directories added to `load-path`:
 - Python: basedpyright is the type checker; ruff-lsp handles linting/formatting. `pylsp` and `pyls` are explicitly disabled.
 - TypeScript: `lsp-typescript-format-enable t` + `lsp-eslint-format nil` to avoid dual-formatter corruption.
 - Per-project Python virtualenvs are activated via `.dir-locals.el` using `pyvenv-activate`; use `mhs-create-dir-locals-file` to scaffold one.
+
+## Commands
+
+- **Sandbox (Linux) only:** the working tree is shared with the macOS host, and `.venv` is the
+  host's macOS environment. uv must never touch `.venv` from the sandbox: if it sees a venv
+  whose interpreter doesn't exist, it deletes and rebuilds it. Before the first `uv` command,
+  check `echo $UV_PROJECT_ENVIRONMENT` prints `.venv-linux`; if it doesn't, run
+  `echo 'export UV_PROJECT_ENVIRONMENT=.venv-linux' >> /etc/sandbox-persistent.sh` first.
+
+## Conduct
+
+@./CONDUCT.md
+
+## Behavior
+
+@./BEHAVIOR.md

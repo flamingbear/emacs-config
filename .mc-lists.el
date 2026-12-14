@@ -9,7 +9,6 @@
         consult-register-load
         consult-yank-pop
         dabbrev-expand
-        ein:worksheet-split-cell-at-point
         electric-newline-and-maybe-indent
         end-of-visual-line
         eval-print-last-sexp
