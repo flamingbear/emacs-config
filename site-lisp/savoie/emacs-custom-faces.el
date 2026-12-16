@@ -59,5 +59,23 @@
   :ensure t
   :if (display-graphic-p))
 
+;; Face overrides (moved out of .gnu-emacs-custom so they're shared across machines).
+(custom-set-faces
+ '(header-line ((t (:inherit mode-line :background "#55486e"))))
+ '(highlight-indentation-current-column-face ((t (:foreground nil :background "#505050"))))
+ '(highlight-indentation-face ((t (:foreground nil :background "#303030"))))
+ '(lsp-ui-sideline-symbol-info ((t (:extend t :background "#21242b" :foreground "#535960"))))
+ '(org-block ((t (:inherit fixed-pitch))))
+ '(org-code ((t (:inherit (shadow fixed-pitch)))))
+ '(org-document-info ((t (:foreground "dark orange"))))
+ '(org-document-info-keyword ((t (:inherit (shadow fixed-pitch)))))
+ '(org-indent ((t (:inherit (org-hide fixed-pitch)))))
+ '(org-meta-line ((t (:inherit (font-lock-comment-face fixed-pitch)))))
+ '(org-property-value ((t (:inherit fixed-pitch))))
+ '(org-special-keyword ((t (:inherit (font-lock-comment-face fixed-pitch)))))
+ '(org-table ((t (:inherit fixed-pitch :foreground "#83a598"))))
+ '(org-tag ((t (:inherit (shadow fixed-pitch) :weight bold :height 0.8))))
+ '(org-verbatim ((t (:inherit (shadow fixed-pitch))))))
+
 (provide 'emacs-custom-faces)
 ;;; emacs-custom-faces.el ends here

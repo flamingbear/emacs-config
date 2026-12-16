@@ -118,7 +118,7 @@
 
   (add-hook 'dap-ui-repl-mode-hook
             (lambda ()
-              (company-mode -1)
+              (when (fboundp 'company-mode) (company-mode -1))
               (setq-local completion-at-point-functions
                           (list (cape-company-to-capf #'dap-ui-repl-company)))))
 

@@ -68,6 +68,11 @@
 (setq custom-file (locate-user-emacs-file ".gnu-emacs-custom"))
 (load custom-file t t)
 
+;; Settings formerly in the custom file, kept here so every machine shares them.
+(setq custom-unlispify-menu-entries nil
+      custom-unlispify-tag-names nil
+      warning-suppress-log-types '((comp)))
+
 
 ;; Authorization information stored in gpg encrypted file.
 (use-package auth-source
